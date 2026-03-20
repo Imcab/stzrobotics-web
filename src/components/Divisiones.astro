@@ -3,14 +3,16 @@
 
 import { Image } from 'astro:assets';
 import logoStzWhite from '../assets/img/stzwh.png';
-
+import imgEducation from '../assets/img/Edu.png';
+import imgLabs from '../assets/img/Labs3.png';
+import imgSW from '../assets/img/SW5.png';
 ---
 <section class="seccion-divisiones">
     <div class="divisiones-grid">
-        <a href="#" class="division-card card-labs" data-aos="fade-in" data-aos-delay="0" data-aos-mirror="true">
+        <a href="#" class="division-card card-labs" data-aos="fade-in" data-aos-delay="0" data-aos-mirror="true" style={{ backgroundImage: `linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.7)), url(${imgLabs.src})` }}>
             <div class="division-content">
                 <h3>
-                    <Image src={logoStzWhite} alt="STZ Robotics" class="logo-division logo-stz-dark" format="webp" />
+                    <Image src={logoStzWhite} alt="STZ Robotics" class="logo-division logo-stz-light" format="webp" />
                     <span class="nombre-division">Labs</span>
                 </h3>
                 <p>La evolución de la robótica de precisión. Conoce a Kyra Mini.</p>
@@ -18,10 +20,10 @@ import logoStzWhite from '../assets/img/stzwh.png';
             </div>
         </a>
 
-        <a href="/frc-solutions" class="division-card card-software" data-aos="fade-in" data-aos-delay="150" data-aos-mirror="true">
+        <a href="/frc-solutions" class="division-card card-software" data-aos="fade-in" data-aos-delay="150" data-aos-mirror="true" style={{ backgroundImage: `linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.7)), url(${imgSW.src})` }}>
             <div class="division-content">
                 <h3>
-                    <Image src={logoStzWhite} alt="STZ Robotics" class="logo-division logo-stz-dark" format="webp" />
+                    <Image src={logoStzWhite} alt="STZ Robotics" class="logo-division logo-stz-light" format="webp" />
                     <span class="nombre-division">Software</span>
                 </h3>
                 <p>Frameworks y telemetría de alto rendimiento para equipos competitivos en FRC.</p>
@@ -29,10 +31,10 @@ import logoStzWhite from '../assets/img/stzwh.png';
             </div>
         </a>
 
-        <a href="#" class="division-card card-edu" data-aos="fade-in" data-aos-delay="300" data-aos-mirror="true">
+        <a href="#" class="division-card card-edu" data-aos="fade-in" data-aos-delay="300" data-aos-mirror="true" style={{ backgroundImage: `linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.7)), url(${imgEducation.src})` }}>
             <div class="division-content">
                 <h3>
-                    <Image src={logoStzWhite} alt="STZ Robotics" class="logo-division logo-stz-dark" format="webp" />
+                    <Image src={logoStzWhite} alt="STZ Robotics" class="logo-division logo-stz-light" format="webp" />
                     <span class="nombre-division">Edu</span>
                 </h3>
                 <p>Llevando el STEM y la ingeniería a las nuevas generaciones de creadores.</p>
