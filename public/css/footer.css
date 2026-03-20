@@ -1,0 +1,19 @@
+footer {
+    background-color: #000000;
+    padding: 40px 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px; 
+    flex-wrap: wrap; 
+}
+
+.logo-footer {
+    height: 40px; /* Forzamos una altura fija para todos */
+    width: auto !important;  /* ¡Crucial! Evita que se estiren horizontalmente */
+    object-fit: contain;     /* Mantiene la proporción perfecta dentro de su contenedor */
+    max-width: 100%;         /* Asegura que no se salgan del contenedor en pantallas pequeñas */
+    transition: all 0.3s ease;
+}
+
+.logo-footer:hover { opacity: 1; filter: grayscale(0%); }

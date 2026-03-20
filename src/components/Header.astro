@@ -1,0 +1,20 @@
+---
+// src/components/Header.astro
+
+import { Image } from 'astro:assets';
+import logoStzWhite from '../assets/img/stzwh.png';
+---
+<header>
+    <Image src={logoStzWhite} alt="STZ Robotics" class="logo-principal" format="webp" loading="eager" />
+    
+    <nav class="menu-principal">
+        <a href="/">Home</a>
+        <a href="/frc-solutions">FRC Solutions</a>
+        <a href="#">Products</a>
+        <a href="#">Contact Us</a>
+    </nav>
+
+    <div class="header-derecha">
+        <button class="btn-waitlist">Join the Waitlist</button>
+    </div>
+</header>

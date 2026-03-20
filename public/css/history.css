@@ -1,0 +1,215 @@
+/* =========================================
+    SECCIÓN: EL INICIO (GIGANTE & PANEL DE CRISTAL PRO & VIDEO INTEGRADO)
+    ========================================= */
+    
+    /* 1. EL CONTENEDOR PRINCIPAL (Restaurado) */
+    .seccion-el-inicio {
+        display: flex;
+        flex-direction: row;
+        width: 100%;
+        min-height: 100vh; /* Altura de pantalla completa */
+        background-color: #000000;
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* =========================================
+    MAGIA DEL VIDEO INTEGRADO
+    ========================================= */
+    
+    /* 2. El video de fondo: Absoluto y ocupa todo el ancho */
+    .bg-video {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* Mantiene proporción sin deformar */
+        z-index: 0; /* Al fondo del todo */
+    }
+
+   /* 3. EL DIFUMINADO INTEGRADO (Barrido de BLUR + Oscurecimiento) */
+   .seccion-el-inicio::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    
+    /* Un poco de negro para asegurar que el panel resalte, pero más transparente */
+    background: linear-gradient(
+        to right, 
+        rgba(0,0,0,0.8) 0%, 
+        rgba(0,0,0,0.4) 40%, 
+        rgba(0,0,0,0) 100% 
+    );
+
+    /* APLICAMOS EL BLUR AL VIDEO QUE ESTÁ DETRÁS */
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+
+    /* LA MAGIA DEL BARRIDO: Esta máscara hace que el efecto (color + blur) 
+       sea 100% sólido a la izquierda y se vuelva invisible a la derecha */
+    -webkit-mask-image: linear-gradient(
+        to right, 
+        black 0%, 
+        black 35%,       /* Se mantiene el blur y el color hasta el final del panel */
+        transparent 80%  /* Se desvanece revelando el video nítido */
+    );
+    mask-image: linear-gradient(
+        to right, 
+        black 0%, 
+        black 35%, 
+        transparent 80%
+    );
+
+    z-index: 1; /* Encima del video, debajo del panel */
+    pointer-events: none; /* No interfiere con clics */
+}
+
+    /* 4. Brillo sutil en el borde superior para simular vidrio */
+    .seccion-el-inicio::after {
+        content: "";
+        position: absolute;
+        top: 0; left: 10%; width: 80%; height: 1px;
+        background: linear-gradient(to right, transparent, rgba(255,255,255,0.1), transparent);
+        z-index: 5;
+    }
+
+    /* --- Mitad izquierda: Contenedor del panel --- */
+    .inicio-text {
+        width: 50%;
+        display: flex;
+        align-items: center; /* Centrado vertical del panel */
+        justify-content: center; /* Centrado horizontal del panel */
+        padding: 100px 5%; /* Espacio alrededor del panel */
+        box-sizing: border-box;
+        z-index: 10; /* Encima del video y del degradado ::before */
+    }
+
+    /* =========================================
+    EL PANEL DE CRISTAL (GLASSMORPHISM)
+    ========================================= */
+    .inicio-glass-container {
+        /* 1. EL FONDO: Blanco súper translúcido con degradado sutil */
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%); 
+        
+        /* 2. EL EFECTO: Difuminado de fondo potente para el look esmerilado */
+        backdrop-filter: blur(30px);
+        -webkit-backdrop-filter: blur(30px); 
+        
+        /* 3. LOS BORDES: Brillo superior y lateral simulando grosor de vidrio */
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-top: 1px solid rgba(255, 255, 255, 0.2); 
+        border-left: 1px solid rgba(255, 255, 255, 0.15);
+        
+        /* 4. VOLUMEN: Sombra oscura exterior y sombra blanca interior (inset) */
+        box-shadow: 0 15px 45px 0 rgba(0, 0, 0, 0.5),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+        /* Estilo del panel */
+        border-radius: 30px; /* Bordes redondeados de Apple */
+        padding: 60px 50px; /* Espacio interno para el texto */
+        width: 100%;
+        max-width: 650px; /* Evitamos que se estire demasiado */
+        transition: all 0.4s ease; /* Para el hover */
+    }
+
+    /* Efecto hover: El cristal "flota" y brilla un poco más */
+    .inicio-glass-container:hover {
+        transform: translateY(-10px) scale(1.02);
+        border-color: rgba(255, 255, 255, 0.3);
+        box-shadow: 0 25px 60px 0 rgba(0, 0, 0, 0.6),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    /* =========================================
+    TEXTOS DENTRO DEL CRISTAL
+    ========================================= */
+    /* Título */
+    .inicio-glass-container h2 {
+        font-size: 4.5rem; /* Ajustado para que quepa bien en el panel */
+        font-weight: 800;
+        color: #ffffff;
+        margin-bottom: 25px;
+        letter-spacing: -3px; /* Pegado look Apple */
+        line-height: 1;
+        /* Un degradado sutil en el texto para el toque glass */
+        background: linear-gradient(180deg, #ffffff 70%, #a0a0a0 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    /* Párrafo */
+    .inicio-glass-container p {
+        font-size: 1.2rem;
+        color: #e2e8f0;
+        line-height: 1.6;
+        max-width: 550px;
+        opacity: 0.95;
+        margin-bottom: 0;
+    }
+
+    /* --- Mitad derecha: Espacio para empujar el panel a la izquierda --- */
+    .inicio-video-placeholder {
+        width: 50%;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        z-index: 0; 
+    }
+
+    /* Etiqueta de referencia oculta */
+    .inicio-video-placeholder .video-label {
+        color: rgba(255,255,255,0.05); 
+        font-size: 1rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        z-index: -1; 
+    }
+
+    /* =========================================
+    RESPONSIVE (Adaptación a móvil y tablet)
+    ========================================= */
+    @media (max-width: 1100px) {
+        .inicio-glass-container h2 { font-size: 3.5rem; letter-spacing: -2px; }
+    }
+
+    @media (max-width: 900px) {
+        .seccion-el-inicio { flex-direction: column; min-height: auto; }
+        
+        .inicio-text {
+            width: 100%;
+            padding: 80px 10%; 
+            /* Degradado móvil: Negro total arriba difuminándose hacia abajo */
+            background: linear-gradient(
+                to bottom, 
+                rgba(0,0,0,1) 0%, 
+                rgba(0,0,0,0.9) 60%, 
+                rgba(0,0,0,0) 100%
+            );
+        }
+
+        /* Desactivamos el degradado horizontal del desktop */
+        .seccion-el-inicio::before {
+            display: none; 
+        }
+
+        .inicio-glass-container {
+            padding: 40px 30px; 
+            max-width: 100%; 
+        }
+        
+        .inicio-glass-container h2 { font-size: 3rem; margin-bottom: 20px; }
+        .inicio-glass-container p { font-size: 1.1rem; }
+
+        .inicio-video-placeholder {
+            width: 100%;
+            min-height: 50vh; 
+            z-index: 0;
+        }
+    }

@@ -1,0 +1,99 @@
+/* EL CONTENEDOR PRINCIPAL */
+header {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%); 
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px); 
+    
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid rgba(255, 255, 255, 0.25); 
+    border-left: 1px solid rgba(255, 255, 255, 0.15);
+    
+    box-shadow: 0 10px 30px 0 rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    
+    border-radius: 50px;
+    padding: 15px 40px; 
+    position: fixed; 
+    top: 20px; 
+    left: 50%; 
+    transform: translateX(-50%); 
+    
+    width: 90%; 
+    max-width: 1200px; /* Tamaño original */
+    z-index: 50; 
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+
+    /* ESTO ES CLAVE: Hace que cualquier cambio de tamaño sea súper fluido */
+    transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.logo-principal {
+    height: 35px; /* Altura del logo en el header */
+    width: auto !important;  /* ¡Crucial! No estirar horizontalmente */
+    object-fit: contain;     /* Proporción nítida */
+    transition: all 0.5s ease;
+}
+
+/* EL MENÚ DE LINKS */
+.menu-principal { 
+    display: flex; 
+    gap: 35px; 
+    /* Preparativos para cuando se oculte */
+    max-width: 800px;
+    opacity: 1;
+    overflow: hidden;
+    white-space: nowrap; /* Evita que los textos se apilen al achicarse */
+    transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.menu-principal a {
+    color: #ffffff; 
+    text-decoration: none; 
+    font-size: 1rem;
+    font-weight: 500; 
+    transition: color 0.3s ease;
+}
+
+.menu-principal a:hover { color: var(--color-primario); }
+
+.btn-waitlist {
+    background-color: transparent;
+    color: #ffffff; 
+    border: 1px solid rgba(255, 255, 255, 0.5); 
+    padding: 8px 22px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-radius: 30px; 
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap; /* Evita que el texto del botón se rompa */
+}
+
+.btn-waitlist:hover {
+    background-color: var(--color-primario); 
+    color: #ffffff; 
+    border-color: var(--color-primario); 
+}
+
+/* =========================================
+   ESTADO COMPRIMIDO (Cuando haces scroll)
+   ========================================= */
+header.header-scrolled {
+    max-width: 420px; /* Se achica formando la píldora */
+    padding: 10px 25px; /* Se hace un poquito más delgada */
+    background: linear-gradient(135deg, rgba(15, 15, 15, 0.6) 0%, rgba(15, 15, 15, 0.4) 100%); /* Un poco más oscura para que resalte más sobre el contenido */
+}
+
+/* Ocultamos los links haciendo que su ancho sea 0 */
+header.header-scrolled .menu-principal {
+    max-width: 0px;
+    opacity: 0;
+    gap: 0;
+}
+
+/* Opcional: hacemos el logo un 10% más pequeño para que encaje mejor en la píldora */
+header.header-scrolled .logo-principal {
+    height: 28px;
+}

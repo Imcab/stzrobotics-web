@@ -1,0 +1,155 @@
+/* =========================================
+   SECCIÓN: NUESTRAS DIVISIONES (FULL WIDTH PEGADOS)
+   ========================================= */ 
+   .seccion-divisiones {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 80px 0 0 0;
+}
+
+.divisiones-header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 0 5%;
+}
+
+.divisiones-header h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #ffffff; /* <--- Cambiado a blanco */
+    letter-spacing: -1px;
+}
+
+.divisiones-header p {
+    font-size: 1.1rem;
+    color: #a3a3a3; /* <--- Cambiado a un gris más claro */
+    margin-top: 10px;
+}
+
+.divisiones-grid {
+    display: flex;
+    flex-direction: column; 
+    gap: 0;
+    width: 100%;
+}
+
+/* =========================================
+   TARJETAS DE LAS DIVISIONES
+   ========================================= */
+.division-card {
+    border-radius: 0;
+    border: none;
+    padding: 60px 10%;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 650px;
+    width: 100%;
+    transition: filter 0.3s ease;
+}
+
+.division-card:hover {
+    filter: brightness(1.1);
+}
+
+/* Fondos y colores base por tarjeta */
+.card-labs { 
+    background-color: #c4c4c4; 
+    color: #111111; 
+}
+
+.card-software { 
+    background-color: #999999; 
+    color: #111111; 
+}
+
+.card-edu { 
+    background-color: #555555; 
+    color: #ffffff; 
+}
+
+/* =========================================
+   CONTENIDO INTERNO (TEXTOS Y BOTONES)
+   ========================================= */
+.division-content {
+    max-width: 1200px; 
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Título de la división gigante (MODIFICADO PARA FLEX) */
+.division-content h3 {
+    font-size: 4rem; 
+    font-weight: 700;
+    margin-bottom: 20px;
+    letter-spacing: -2px;
+    
+    display: flex; /* Activamos flexbox para alinear logo y texto */
+    align-items: center; /* Centrado vertical perfecto */
+    gap: 20px; /* Espacio entre el logo y el texto */
+    justify-content: flex-start; /* Alineados a la izquierda */
+}
+
+/* === ESTILOS PARA EL LOGO DENTRO DEL TÍTULO === */
+.logo-division {
+    height: 1em; /* Se escala proporcionalmente con el tamaño del texto gigante (4rem) */
+    width: auto;
+    object-fit: contain;
+}
+
+/* Magia CSS: Convertimos tu logo blanco en negro automáticamente para los fondos claros */
+.logo-stz-dark {
+    filter: invert(1) brightness(0); /* Invierte y hace negro sólido */
+}
+
+/* Mantenemos el logo blanco natural para el fondo oscuro */
+.logo-stz-light {
+    filter: none; 
+}
+
+/* El texto de la división */
+.nombre-division {
+    line-height: 1; /* Asegura que el texto y el logo queden alineados */
+}
+
+/* Párrafo descriptivo de la división */
+.division-content p {
+    font-size: 1.25rem;
+    margin-bottom: 40px; 
+    max-width: 600px; 
+    line-height: 1.6;
+}
+
+/* Ajuste de color para los párrafos en fondos claros */
+.card-labs p, .card-software p {
+    color: #333333;
+}
+
+/* =========================================
+   ESTILO DEL BOTÓN
+   ========================================= */
+.btn-text {
+    display: inline-block;
+    padding: 14px 35px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 30px; 
+    border: 2px solid currentColor; 
+    transition: all 0.3s ease;
+    text-transform: uppercase; 
+    letter-spacing: 1px;
+}
+
+/* Efectos Hover para los botones */
+.card-labs .btn-text:hover, 
+.card-software .btn-text:hover {
+    background-color: #111111;
+    color: #ffffff;
+}
+
+.card-edu .btn-text:hover {
+    background-color: #ffffff;
+    color: #111111;
+}

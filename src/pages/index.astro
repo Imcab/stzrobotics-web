@@ -1,17 +1,98 @@
 ---
-
+// src/pages/index.astro
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Divisiones from '../components/Divisiones.astro';
+import Footer from '../components/Footer.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STZ Robotics - Inicio</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/divisiones.css">
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+
+    <div class="bg-animado"></div>
+
+    <Header />
+
+    <Hero />
+
+    <Divisiones />
+
+    <section class="seccion-el-inicio" id="video-section">
+        <video class="bg-video" autoplay loop muted playsinline>
+            <source src="assets/videos/Kyra.mp4" type="video/mp4">
+        </video>
+
+        <div class="inicio-text">
+            <div class="inicio-glass-container" data-aos="fade-right" data-aos-delay="200">
+                <h2>El inicio</h2>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="fondo-blanco">
+        <section class="seccion-noticias">
+            <div class="noticias-header" data-aos="fade-up">
+                <h2>Noticias recientes</h2>
+                <a href="#" class="btn-ver-mas">Ver más</a>
+            </div>
+        
+            <div class="noticias-grid">
+                <article class="noticia-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="caja-difuminada mesh-cian">
+                        <span>Interactive<br>Learning</span>
+                    </div>
+                    <div class="noticia-info">
+                        <h3>Nuevas formas de aprender matemáticas y ciencias en tus robots</h3>
+                        <p><span class="tag">Producto</span> 10 mar 2026</p>
+                    </div>
+                </article>
+        
+                <article class="noticia-card" data-aos="fade-up" data-aos-delay="300" data-aos-mirror="true">
+                    <div class="caja-difuminada mesh-morado">
+                        <span>STZ Security</span>
+                    </div>
+                    <div class="noticia-info">
+                        <h3>Codex Security: ahora en versión de prueba para investigadores</h3>
+                        <p><span class="tag">Producto</span> 6 mar 2026</p>
+                    </div>
+                </article>
+            </div> 
+        </section>
+    </div> 
+    
+    <Footer />
+
+    <script is:inline src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script is:inline src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <script is:inline src="/js/main.js"></script>
+
+    <script is:inline>
+  function initAOS() {
+    AOS.init({
+      duration: 400,
+      once: false,
+      mirror: true,
+      offset: 100, // Prueba con un offset más alto
+      anchorPlacement: 'top-bottom',
+    });
+  }
+
+  window.addEventListener('load', () => {
+    initAOS();
+  });
+</script>
+</body>
 </html>

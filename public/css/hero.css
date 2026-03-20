@@ -1,0 +1,69 @@
+.hero {
+    min-height: 100vh; /* <-- ¡ESTO ES LO NUEVO! Obliga a que mida toda la pantalla */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 150px 5% 0 5%; /* <-- Cambiamos el margin-top por padding para no generar scroll extra */
+    box-sizing: border-box; /
+}
+
+.hero-content {
+    width: 50%;
+    max-width: 600px;
+    text-align: left; 
+}
+
+.hero h1 {
+    font-size: 3rem; 
+    font-weight: 400; 
+    margin-bottom: 20px;
+    line-height: 1.1;
+    color: #ffffff;
+}
+
+.hero h1 strong { font-weight: 700; font-style: normal; }
+
+.hero p {
+    font-size: 1.1rem;
+    color: #a0a0a0; 
+    margin-bottom: 40px;
+    line-height: 1.6;
+}
+
+.hero p strong { font-weight: 600; color: #ffffff; }
+
+.botones { display: flex; gap: 15px; }
+
+.btn-primario {
+    background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-primario-hover) 100%);
+    background-size: 200% auto; 
+    color: #fff;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.4s ease; 
+    box-shadow: 0 4px 15px rgba(29, 78, 216, 0.3); 
+}
+
+.btn-primario:hover {
+    background-position: right center; 
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(29, 78, 216, 0.5); 
+}
+
+.btn-secundario {
+    background-color: transparent;
+    color: #fff;
+    border: 1px solid #555;
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease; 
+}
+
+.btn-secundario:hover { border-color: #fff; }

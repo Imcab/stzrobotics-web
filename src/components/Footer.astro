@@ -1,0 +1,16 @@
+---
+// src/components/Footer.astro
+import { Image } from 'astro:assets'; // Importamos el componente de Astro
+
+// IMPORTAMOS LAS IMÁGENES LOCALES QUE *SÍ* EXISTEN
+// (Usando nombres correctos de tu carpeta assets)
+import logoStzWhite from '../assets/img/stzwh.png'; // Cambiado de 'logo-stz-team' a uno real
+import logoForge from '../assets/img/logo-forge.png';
+import logoMars from '../assets/img/logo-mars.png';
+---
+
+<footer>
+    <Image src={logoStzWhite} alt="STZ Robotics" class="logo-footer" format="webp" />
+    <Image src={logoForge} alt="Forge Mini" class="logo-footer" format="webp" quality="high" />
+    <Image src={logoMars} alt="Mars" class="logo-footer" format="webp" />
+</footer>

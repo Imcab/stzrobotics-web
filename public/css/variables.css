@@ -1,0 +1,72 @@
+/* =========================================
+   VARIABLES GLOBALES Y COLORES
+   ========================================= */
+   :root {
+    /* Generales */
+    --color-primario: #1D4ED8;       
+    --color-primario-hover: #1E3A8A; 
+
+    /* Mars (Rojos Oscuros) */
+    --mars-cian-light: #ffffff;
+    --mars-red-bg: #900101;
+    --mars-red-deep: #4a0000;
+    --mars-red-vibrant: #8b0000;
+    --mars-orange: #a52a2a;
+    
+    /* Forge Mini (Azules Oscuros) */
+    --forge-cian-light: #ffffff;
+    --forge-blue-bg: #06165d;    
+    --forge-blue-deep: #0f172a;  
+    --forge-blue-vibrant: #1d4ed8;
+    --forge-purple: #4338ca;      
+}
+
+/* =========================================
+   BASE Y RESETEO GENERAL
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    color: #ffffff; 
+    background-color: #050505; 
+    overflow-x: hidden;
+}
+
+/* =========================================
+   FONDOS Y ANIMACIONES BASE
+   ========================================= */
+.bg-animado {
+    position: fixed; 
+    top: 0; left: 0;
+    width: 110%; height: 100%;
+    background-image: url('../assets/img/bg2.png');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    z-index: -1; 
+    animation: fadeInLeftFondo 3s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInLeftFondo {
+    from { opacity: 0; transform: translateX(-50px); }
+    to { opacity: 0.3; transform: translateX(0); }
+}
+
+.animar-entrada { opacity: 0; animation: fadeInUp 0.8s ease-out forwards; }
+.delay-1 { animation-delay: 0.2s; }
+.delay-2 { animation-delay: 0.4s; }
+.delay-3 { animation-delay: 0.6s; }
+.delay-4 { animation-delay: 0.8s; }

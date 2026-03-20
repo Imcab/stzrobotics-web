@@ -1,0 +1,43 @@
+---
+// src/components/Divisiones.astro
+
+import { Image } from 'astro:assets';
+import logoStzWhite from '../assets/img/stzwh.png';
+
+---
+<section class="seccion-divisiones">
+    <div class="divisiones-grid">
+        <a href="#" class="division-card card-labs" data-aos="fade-in" data-aos-delay="0" data-aos-mirror="true">
+            <div class="division-content">
+                <h3>
+                    <Image src={logoStzWhite} alt="STZ Robotics" class="logo-division logo-stz-dark" format="webp" />
+                    <span class="nombre-division">Labs</span>
+                </h3>
+                <p>La evolución de la robótica de precisión. Conoce a Kyra Mini.</p>
+                <span class="btn-text">Explorar Labs &rarr;</span>
+            </div>
+        </a>
+
+        <a href="/frc-solutions" class="division-card card-software" data-aos="fade-in" data-aos-delay="150" data-aos-mirror="true">
+            <div class="division-content">
+                <h3>
+                    <Image src={logoStzWhite} alt="STZ Robotics" class="logo-division logo-stz-dark" format="webp" />
+                    <span class="nombre-division">Software</span>
+                </h3>
+                <p>Frameworks y telemetría de alto rendimiento para equipos competitivos en FRC.</p>
+                <span class="btn-text">Ver Soluciones &rarr;</span>
+            </div>
+        </a>
+
+        <a href="#" class="division-card card-edu" data-aos="fade-in" data-aos-delay="300" data-aos-mirror="true">
+            <div class="division-content">
+                <h3>
+                    <Image src={logoStzWhite} alt="STZ Robotics" class="logo-division logo-stz-dark" format="webp" />
+                    <span class="nombre-division">Edu</span>
+                </h3>
+                <p>Llevando el STEM y la ingeniería a las nuevas generaciones de creadores.</p>
+                <span class="btn-text">Descubrir Edu &rarr;</span>
+            </div>
+        </a>
+    </div>
+</section>
